@@ -141,7 +141,11 @@ namespace graph {
                 registers[this] = jit::to_string('r', this);
                 stream << "        const ";
                 jit::add_type<T> (stream);
-                stream << " " << registers[this] << " = sin("
+                stream << " " << registers[this] << " = sin";
+                if constexpr (jit::use_cuda() && std::is_same<T, float>::value){
+                    stream << "f";
+                }
+                stream << "("
                        << registers[a.get()] << ")";
                 this->endline(stream, usage);
             }
@@ -395,7 +399,11 @@ namespace graph {
                 registers[this] = jit::to_string('r', this);
                 stream << "        const ";
                 jit::add_type<T> (stream);
-                stream << " " << registers[this] << " = cos("
+                stream << " " << registers[this] << " = cos";
+                if constexpr (jit::use_cuda() && std::is_same<T, float>::value){
+                    stream << "f";
+                }
+                stream << "("
                        << registers[a.get()] << ")";
                 this->endline(stream, usage);
             }
@@ -697,11 +705,21 @@ namespace graph {
                 stream << "        const ";
                 jit::add_type<T> (stream);
                 if constexpr (jit::complex_scalar<T>) {
-                    stream << " " << registers[this] << " = atan("
+                    stream << " " << registers[this] << " = atan";
+                    if constexpr (jit::use_cuda() &&
+                                  std::is_same<T, float>::value){
+                        stream << "f";
+                    }
+                    stream << "("
                            << registers[r.get()] << "/"
                            << registers[l.get()];
                 } else {
-                    stream << " " << registers[this] << " = atan2("
+                    stream << " " << registers[this] << " = atan2";
+                    if constexpr (jit::use_cuda() &&
+                                  std::is_same<T, float>::value){
+                        stream << "f";
+                    }
+                    stream << "("
                            << registers[r.get()] << ","
                            << registers[l.get()];
                 }

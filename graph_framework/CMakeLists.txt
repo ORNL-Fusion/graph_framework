@@ -1,4 +1,5 @@
 find_package (NetCDF MODULE REQUIRED)
+find_package (Bessel)
 
 add_library (graph_framework INTERFACE)
 target_compile_features (graph_framework
@@ -41,6 +42,7 @@ target_link_libraries (graph_framework
                        $<$<PLATFORM_ID:Linux>:${CMAKE_DL_LIBS}>
                        $<$<PLATFORM_ID:Linux>:pthread>
                        llvm_dep
+                       Bessel::Bessel
 )
 target_precompile_headers (graph_framework
                            INTERFACE

@@ -529,10 +529,8 @@ namespace gpu {
                           << "#include <bit>"           << std::endl;
             if (jit::complex_scalar<T>) {
                 source_buffer << "#include <complex>" << std::endl;
-                source_buffer << "#include <special_functions.hpp>" << std::endl;
-            } else {
-                source_buffer << "#include <cmath>" << std::endl;
             }
+            source_buffer << "#include <special_functions.hpp>" << std::endl;
             source_buffer << "#include <atomic>" << std::endl
                           << "using namespace std;" << std::endl;
         }

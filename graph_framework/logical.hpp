@@ -2982,6 +2982,138 @@ namespace graph {
 #endif
     }
 
+//------------------------------------------------------------------------------
+///  @brief Build if node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam L         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar L, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(const L l,
+                                  shared_leaf<T, SAFE_MATH> m,
+                                  shared_leaf<T, SAFE_MATH> r) {
+        return if_<T, SAFE_MATH> (constant<T, SAFE_MATH> (static_cast<T> (l)), m, r);
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Build if node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam M         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar M, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(shared_leaf<T, SAFE_MATH> l,
+                                  const M m,
+                                  shared_leaf<T, SAFE_MATH> r) {
+        return if_<T, SAFE_MATH> (l, constant<T, SAFE_MATH> (static_cast<T> (m)), r);
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Build if node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam R         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar R, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(shared_leaf<T, SAFE_MATH> l,
+                                  shared_leaf<T, SAFE_MATH> m,
+                                  const R r) {
+        return if_<T, SAFE_MATH> (l, m, constant<T, SAFE_MATH> (static_cast<T> (r)));
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Build if_ node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam L         Float type for the constant.
+///  @tparam M         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar L, jit::float_scalar M, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(const L l,
+                                  const M m,
+                                  shared_leaf<T, SAFE_MATH> r) {
+        return if_<T, SAFE_MATH> (constant<T, SAFE_MATH> (static_cast<T> (l)),
+                                  constant<T, SAFE_MATH> (static_cast<T> (m)), r);
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Build if node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam M         Float type for the constant.
+///  @tparam R         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar M, jit::float_scalar R, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(shared_leaf<T, SAFE_MATH> l,
+                                  const M m,
+                                  const R r) {
+        return if_<T, SAFE_MATH> (l, constant<T, SAFE_MATH> (static_cast<T> (m)),
+                                  constant<T, SAFE_MATH> (static_cast<T> (r)));
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Build if_ node from two leaves.
+///
+///  Note use templates here to defer this so it can be used in the above
+///  classes.
+///
+///  @tparam T         Base type of the calculation.
+///  @tparam L         Float type for the constant.
+///  @tparam R         Float type for the constant.
+///  @tparam SAFE_MATH Use @ref general_concepts_safe_math operations.
+///
+///  @param[in] l Left branch.
+///  @param[in] m Middle branch.
+///  @param[in] r Right branch.
+//------------------------------------------------------------------------------
+    template<jit::float_scalar T, jit::float_scalar L, jit::float_scalar R, bool SAFE_MATH=false>
+    shared_leaf<T, SAFE_MATH> if_(const L l,
+                                  shared_leaf<T, SAFE_MATH> m,
+                                  const R r) {
+        return if_<T, SAFE_MATH> (constant<T, SAFE_MATH> (static_cast<T> (l)), m,
+                                  constant<T, SAFE_MATH> (static_cast<T> (r)));
+    }
+
 ///  Convenience type alias for shared add nodes.
     template<jit::float_scalar T, bool SAFE_MATH=false>
     using shared_if = std::shared_ptr<if_node<T, SAFE_MATH>>;
@@ -3168,7 +3300,15 @@ namespace graph {
 
                 stream << "        const ";
                 jit::add_type<T> (stream);
-                stream << " " << registers[this] << " = min("
+                stream << " " << registers[this] << " = ";
+                if constexpr (jit::use_cuda() && std::is_same<T, float>::value){
+                    stream << "f";
+                }
+                stream << "min";
+                if constexpr (jit::use_cuda() && std::is_same<T, float>::value){
+                    stream << "f";
+                }
+                stream << "("
                        << registers[l.get()] << ", "
                        << registers[r.get()] << ")";
                 this->endline(stream, usage);
