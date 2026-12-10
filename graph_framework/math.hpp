@@ -2638,7 +2638,7 @@ namespace graph {
         for (size_t i = 2; i <= x; i++) {
             result *= i;
         }
-        return std::log<float> (result);
+        return std::log(result);
     }
 
 //******************************************************************************
