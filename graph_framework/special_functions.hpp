@@ -1619,7 +1619,7 @@ namespace special {
         }
 
         const T x2 = x/2;
-        const T fact = exp(nu*log(x2) - lgamma<T> (nu + 1));
+        const T fact = exp(nu*log(x2) - lgamma<float> (static_cast<T>(nu + 1)));
         const T x4 = -x2*x2;
         T term = x4/(nu + 1);
         T jn = 1 + term;
