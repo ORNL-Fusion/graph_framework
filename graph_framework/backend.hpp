@@ -659,31 +659,7 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The right operand.
 //------------------------------------------------------------------------------
         void pow_row(const buffer<T> &x) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        (*this)[i*num_columns + j] = std::pow((*this)[i*num_columns + j], x[i]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_columns; i++) {
-                    for (size_t j = 0; j < num_rows; j++) {
-                        m[i*num_columns + j] = std::pow((*this)[i], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+            row_fn(std::pow)
         }
 
 //------------------------------------------------------------------------------
@@ -695,31 +671,7 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The other operand.
 //------------------------------------------------------------------------------
         void pow_col(const buffer<T> &x) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        (*this)[i*num_columns + j] = std::pow((*this)[i*num_columns + j], x[j]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        m[i*num_columns + j] = std::pow((*this)[j], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+            col_fn(std::pow)
         }
 
 //------------------------------------------------------------------------------
@@ -731,31 +683,7 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The right operand.
 //------------------------------------------------------------------------------
         void hypot_row(const buffer<T> &x) requires(std::floating_point<T>) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        (*this)[i*num_columns + j] = std::hypot((*this)[i*num_columns + j], x[i]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_columns; i++) {
-                    for (size_t j = 0; j < num_rows; j++) {
-                        m[i*num_columns + j] = std::hypot((*this)[i], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+            row_fn(std::hypot)
         }
 
 //------------------------------------------------------------------------------
@@ -767,31 +695,7 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The other operand.
 //------------------------------------------------------------------------------
         void hypot_col(const buffer<T> &x) requires(std::floating_point<T>) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        (*this)[i*num_columns + j] = std::hypot((*this)[i*num_columns + j], x[j]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        m[i*num_columns + j] = std::hypot((*this)[j], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+            col_fn(std::hypot)
         }
 
 //------------------------------------------------------------------------------
@@ -803,31 +707,7 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The right operand.
 //------------------------------------------------------------------------------
         void copysign_row(const buffer<T> &x) requires(std::floating_point<T>) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        (*this)[i*num_columns + j] = std::copysign((*this)[i*num_columns + j], x[i]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
-
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        m[i*num_columns + j] = std::copysign((*this)[i], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+            row_fn(std::copysign)
         }
 
 //------------------------------------------------------------------------------
@@ -839,31 +719,31 @@ if (size() > x.size()) {                                                    \
 ///  @param[in] x The other operand.
 //------------------------------------------------------------------------------
         void copysign_col(const buffer<T> &x) {
-            if (size() > x.size()) {
-                assert(size()%x.size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
+            col_fn(std::copysign)
+        }
 
-                const size_t num_columns = size()/x.size();
-                const size_t num_rows = x.size();
-                for (size_t i = 0; i < num_columns; i++) {
-                    for (size_t j = 0; j < num_rows; j++) {
-                        (*this)[i*num_columns + j] = std::copysign((*this)[i*num_columns + j], x[j]);
-                    }
-                }
-            } else {
-                assert(x.size()%size() == 0 &&
-                       "Vector operand size is not a multiple of matrix operand size");
+//------------------------------------------------------------------------------
+///  @brief cyl_bessel_j row operation.
+///
+///  Takes cyl_bessel_j(m_ij, v_i) or cyl_bessel_j(v_i, m_ij). This will resize
+///  the buffer if it needs to be.
+///
+///  @param[in] x The other operand.
+//------------------------------------------------------------------------------
+        void cyl_bessel_j_row(const buffer<T> &x) {
+            row_fn(cyl_bessel_j)
+        }
 
-                std::vector<T> m(x.size());
-                const size_t num_columns = x.size()/size();
-                const size_t num_rows = size();
-                for (size_t i = 0; i < num_rows; i++) {
-                    for (size_t j = 0; j < num_columns; j++) {
-                        m[i*num_columns + j] = std::copysign((*this)[j], x[i*num_columns + j]);
-                    }
-                }
-                *this = m;
-            }
+//------------------------------------------------------------------------------
+///  @brief cyl_bessel_j col operation.
+///
+///  Computes cyl_bessel_j(m_ij, v_j) or cyl_bessel_j(v_j, m_ij). This will
+///  resize the buffer if it needs to be.
+///
+///  @param[in] x The other operand.
+//------------------------------------------------------------------------------
+        void cyl_bessel_j_col(const buffer<T> &x) {
+            col_fn(cyl_bessel_j)
         }
 
 //------------------------------------------------------------------------------
@@ -1646,6 +1526,19 @@ return a;
             x[i] = std::copysign(x[i], y[i]);
         }
         return x;
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Bessel function.
+///
+///  @tparam T Base type of the calculation.
+///
+///  @param[in] a Function order.
+///  @param[in] b Function argument.
+//------------------------------------------------------------------------------
+    template<std::floating_point T>
+    inline buffer<T> cyl_bessel_j(buffer<T> &a, buffer<T> &b) {
+        branch_fn(CYL_BESSEL_J)
     }
 }
 

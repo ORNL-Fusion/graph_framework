@@ -23,12 +23,16 @@ using complex_type = complex<T>;
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <numbers>
+#ifdef __cpp_concepts
+#include <concepts>
+#endif
 
 using namespace std;
 
 ///  Type alias for complex types.
-#if __cplusplus >= 202002L
-template<std::floating_point T>
+#ifdef __cpp_concepts
+template<floating_point T>
 #else
 template<typename T>
 #endif
@@ -40,8 +44,8 @@ using complex_type = std::complex<T>;
 namespace special {
 
 ///  I constant.
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -56,8 +60,8 @@ namespace special {
 ///  @param[in] z The complex argument.
 ///  @returns erfcx(z) = exp(z^2)\*erfz(z)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -73,8 +77,8 @@ namespace special {
 ///  @param[in] x Argument.
 ///  @returns x^2
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -97,8 +101,8 @@ namespace special {
 ///
 ///  @param[in] x The real argument.
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -518,8 +522,8 @@ namespace special {
 ///
 ///  @returns 1/sqrt(pi)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -537,8 +541,8 @@ namespace special {
 ///  @param[in] x The argument.
 ///  @returns erfcx(z) = exp(z^2)\*erfz(z)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -606,8 +610,8 @@ namespace special {
 ///  @param[in] y100 Interval argument.
 ///  @returns erfcx(x) = exp(x^2)\*erfc(x) function, for real x
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1028,8 +1032,8 @@ namespace special {
 ///  @param[in] x The argument.
 ///  @returns erfcx(x) = exp(x^2)\*erfc(x)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1055,8 +1059,8 @@ namespace special {
     }
 
 ///  Precomputed table of expa2n2[n-1] = exp(-a2*n*n) for double-precision a2 = 0.26865... in w, below.
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1126,8 +1130,8 @@ namespace special {
 ///  @param[in] x Argument.
 ///  @returns sinh(x)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1150,8 +1154,8 @@ namespace special {
 ///  @param[in] sinx Precomputed sine.
 ///  @returns sinc(x) = sin(x)/x
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1167,8 +1171,8 @@ namespace special {
 ///  @param[in] z The complex argument.
 ///  @returns erfcx(z) = exp(z^2)\*erfz(z)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1432,8 +1436,8 @@ namespace special {
 ///  @param[in] mIm_z2 Imaginary argument squared.
 ///  @returns erf(z) where z = x + Iy.
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1464,8 +1468,8 @@ namespace special {
 ///  @param[in] y imaginary argument.
 ///  @returns erf(x+iy)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1494,8 +1498,8 @@ namespace special {
 ///  @param[in] z The complex argument.
 ///  @returns erf(z)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1575,8 +1579,8 @@ namespace special {
 ///  @param[in] z Complex argument.
 ///  @returns erfi(z)
 //------------------------------------------------------------------------------
-#if __cplusplus >= 202002L
-    template<std::floating_point T>
+#ifdef __cpp_concepts
+    template<floating_point T>
 #else
     template<typename T>
 #endif
@@ -1585,6 +1589,289 @@ namespace special {
         const complex_type<T> temp = erf_complex<T> (complex_type<T> (-imag(z), real(z)));
         return complex_type<T> (imag(temp), -real(temp));
     }
+
+#ifndef CUDA_DEVICE_CODE
+#ifndef HAS_STD_BESSEL
+//******************************************************************************
+//  Bessel functions.
+//******************************************************************************
+//------------------------------------------------------------------------------
+///  @brief Compute the cylindrical bessel function using series expansion.
+///
+///  Jn(x) = Sum_k=0->∞ (-1)^k (x/2)^(ν + 2k)/(k!Γ(ν + k + 1))
+///
+///  Abramowitz & Setgun, 9.1.10 and 9.6.7 Handbook of Mathematical Functions.
+///
+///  @tparam T Base type
+///
+///  @param[in] nu Bessel function order.
+///  @param[in] x  Bessel function argument.
+///  @returns The bessel function.
+//------------------------------------------------------------------------------
+    #ifdef __cpp_concepts
+    template<floating_point T>
+    #else
+    template<typename T>
+    #endif
+    T cyl_bessel_ij_series(const size_t nu, const T x) {
+        if (x == 0) {
+            return static_cast<T> (nu == 0);
+        }
+
+        const T x2 = x/2;
+        const T fact = exp(nu*log(x2) - lgamma(nu + 1));
+        const T x4 = -x2*x2;
+        T term = x4/(nu + 1);
+        T jn = 1 + term;
+
+        for (uint8_t i = 2; i < 200 && abs(term/jn) >= numeric_limits<T>::epsilon(); ++i) {
+            term *= x4/(i*(nu + i));
+            jn += term;
+        }
+
+        return fact*jn;
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Compute the asymptotic cylindrical Bessel fuction of order ν.
+///
+///  Abramowitz & Setgun, 9.2.5 - 9.2.10 Handbook of Mathematical Functions.
+///
+///  @tparam T Base type
+///
+///  @param[in] nu Bessel function order.
+///  @param[in] x  Bessel function argument.
+///  @returns The bessel function.
+//------------------------------------------------------------------------------
+    #ifdef __cpp_concepts
+    template<floating_point T>
+    #else
+    template<typename T>
+    #endif
+    T cyl_bessel_jn_asymp(const size_t nu, const T x) {
+        const T eightx = 8*x;
+        const T mu = 4*nu*nu;
+
+        T p{1};
+        T epsp{0};
+        
+        uint64_t k = 1;
+
+        T term = (mu - 1)/eightx;
+        T epsq = abs(term) < 0;
+        T q = term;
+        
+        k++;
+        
+        while (k < 1000 && !(epsp && epsq && k > nu/static_cast<T> (2))) {
+            term *= -(mu - (2*k - 1)*(2*k - 1))/(k*eightx);
+            epsp = abs(term) < numeric_limits<T>::epsilon()*abs(p);
+            p += term;
+
+            k++;
+            
+            term *= (mu - (2*k - 1)*(2*k - 1))/(k*eightx);
+            epsq = abs(term) < numeric_limits<T>::epsilon()*abs(q);
+            q += term;
+            
+            k++;
+        }
+
+        const T chi = x - (nu + static_cast<T> (0.5))*numbers::pi_v<T>/2;
+        const T coef = std::sqrt(2/(std::numbers::pi_v<T>*x));
+        return coef*(cos(chi)*p - sin(chi)*q);
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Iteration step for bessel functions.
+///
+///  @tparam T Base type.
+///
+///  @param[in]     i      Current iteration.
+///  @param[in]     br     Two times the argument.
+///  @param[in]     fp_min Minimum floating point value.
+///  @param[in,out] a      Factorial counter.
+///  @param[in,out] bi
+///  @param[in,out] dr
+///  @param[in,out] di
+///  @param[in,out] cr
+///  @param[in,out] ci
+///  @param[out]    dlr
+///  @param[out]    dli
+///  @param[in,out] p
+///  @param[in,out] q
+//------------------------------------------------------------------------------
+    #ifdef __cpp_concepts
+    template<floating_point T>
+    #else
+    template<typename T>
+    #endif
+    void bessel_jn_work(const uint16_t i, const T br, const T fp_min, T &a, T &bi,
+                        T &dr, T &di, T &cr, T &ci, T &dlr, T &dli, T &p, T &q) {
+        a += 2*(i - 1);
+        bi += 2;
+        dr = a*dr + br;
+        di = a*di + bi;
+        if (abs(dr) + abs(di) < fp_min) {
+            dr = fp_min;
+        }
+        const T fact2 = a/(cr*cr + ci*ci);
+        cr = br + cr*fact2;
+        ci = bi - ci*fact2;
+        if (abs(cr) + abs(ci) < fp_min) {
+            cr = fp_min;
+        }
+        const T den = dr*dr + di*di;
+        dr /= den;
+        di /= -den;
+        dlr = cr*dr - ci*di;
+        dli = cr*di + ci*dr;
+        const T temp = p*dlr - q*dli;
+        q = p*dli + q*dlr;
+        p = temp;
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Compute the bessel function.
+///
+///  @param[in] nu Bessel function order.
+///  @param[in] x  Bessel function argument.
+///  @returns The bessel function.
+//------------------------------------------------------------------------------
+    #ifdef __cpp_concepts
+    template<floating_point T>
+    #else
+    template<typename T>
+    #endif
+    T bessel_jn(const size_t nu, const T x) {
+        if (x == 0) {
+            if (nu == 0) {
+                return 1;
+            } else {
+                return 0;
+            }
+        }
+
+        const T fp_min = sqrt(numeric_limits<T>::min());
+        const T x_min{2};
+
+        const size_t nl = x < x_min ? static_cast<size_t> (nu + static_cast<T> (0.5))
+                                    : max<size_t> (0, nu - x + static_cast<T> (1.5));
+
+        const T mu = nu - nl;
+        const T mu2 = mu*mu;
+        const T invx = 1/x;
+        const T invx2 = 2*invx;
+        const T w = invx2/std::numbers::pi_v<T>;
+        T h = max(nu*invx, fp_min);
+
+        T b = invx2*nu + invx2;
+        T d = b;
+        if (abs(d) < fp_min) {
+            d = fp_min;
+        }
+        T c = b - 1/h;
+        if (abs(c) < fp_min) {
+            c = fp_min;
+        }
+        d = 1/d;
+        T del = c*d;
+        h *= del;
+        int8_t isign = d < 0 ? -1 : 1;
+
+        for (uint16_t i = 2; i <= 15000 && abs(del - 1) > numeric_limits<T>::epsilon(); ++i) {
+            b += invx2;
+            d = b - d;
+            if (std::abs(d) < fp_min) {
+                d = fp_min;
+            }
+            c = b - 1/c;
+            if (std::abs(c) < fp_min) {
+                c = fp_min;
+            }
+            d = 1/d;
+            del = c*d;
+            h *= del;
+            if (d < 0) {
+                isign = -isign;
+            }
+        }
+
+        T jnul = isign*fp_min;
+        T jpnul = h*jnul;
+        const T jnul1 = jnul;
+        T fact = nu*invx;
+        for (size_t l = nl; l >= 1; --l) {
+            const T jnutemp = fact*jnul + jpnul;
+            fact -= invx;
+            jpnul = fact*jnutemp - jnul;
+            jnul = jnutemp;
+        }
+        if (jnul == 0) {
+            jnul = numeric_limits<T>::epsilon();
+        }
+
+        const T f = jpnul/jnul;
+
+        T a = static_cast<T> (0.25) - mu2;
+        T q{1};
+        T p = -invx/2;
+        const T br = 2*x;
+        T bi{2};
+        T fact2 = a*invx/(p*p + q*q);
+        T cr = br + q*fact2;
+        T ci = bi + p*fact2;
+        T den = br*br + bi*bi;
+        T dr = br/den;
+        T di = -bi/den;
+        T dlr = cr*dr - ci*di;
+        T dli = cr*di + ci*dr;
+        T temp = p*dlr - q*dli;
+        q = p*dli + q*dlr;
+        p = temp;
+
+        bessel_jn_work<T> (2, br, fp_min, a, bi, dr, di, cr, ci, dlr, dli, p, q);
+
+        for (uint16_t i = 3; i <= 15000 && (abs(dlr - 1) + abs(dli)) >= numeric_limits<T>::epsilon(); ++i) {
+            bessel_jn_work<T> (i, br, fp_min, a, bi, dr, di,
+                               cr, ci, dlr, dli, p, q);
+        }
+        const T gam = (p - f)/q;
+        const T jmu = sqrt(w/((p - f)*gam + q));
+
+        return copysign(jmu, jnul)*jnul1/jnul;
+    }
+
+//------------------------------------------------------------------------------
+///  @brief Compute the cylindrical bessel function.
+///
+///  @tparam T Base type
+///
+///  @param[in] nu Bessel function order.
+///  @param[in] x  Bessel function argument.
+///  @returns The bessel function.
+//------------------------------------------------------------------------------
+    #ifdef __cpp_concepts
+    template<floating_point T>
+    #else
+    template<typename T>
+    #endif
+    T cyl_bessel_j(const size_t nu, const T x) {
+        if (isnan(x)) {
+            return numeric_limits<T>::quiet_NaN();
+        } else if (isinf(x)) {
+            return 0;
+        } else if (x*x < 10*(nu + 1)) {
+            return cyl_bessel_ij_series(nu, x);
+        } else if (x > 1000) {
+            return cyl_bessel_jn_asymp(nu, x);
+        } else {
+            return bessel_jn(nu, x);
+        }
+    }
+
+#endif
+#endif
 }
 
 #endif /* special_functions_h */

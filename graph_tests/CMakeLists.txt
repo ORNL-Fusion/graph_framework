@@ -16,6 +16,7 @@ add_test_target (workflow_test cpp)
 add_test_target (pic_test cpp)
 add_compile_test (no_derivative_test cpp)
 add_test_target (logical_test cpp)
+add_test_target (cyl_bessel_j_test cpp)
 
 target_compile_definitions (erfi_test
                             PRIVATE
@@ -25,6 +26,11 @@ target_compile_definitions (erfi_test
 target_compile_definitions (efit_test
                             PRIVATE
                             EFIT_GOLD_FILE="${CMAKE_CURRENT_SOURCE_DIR}/efit_gold.nc"
+)
+
+target_compile_definitions (cyl_bessel_j_test
+                            PRIVATE
+                            CYL_BESSEL_J_FILE="${CMAKE_CURRENT_SOURCE_DIR}/test_cyl_bessel_j.nc"
 )
 
 if (${BUILD_C_BINDING})
