@@ -1654,26 +1654,26 @@ namespace special {
 
         T p{1};
         T epsp{0};
-        
+
         uint64_t k = 1;
 
         T term = (mu - 1)/eightx;
         T epsq = abs(term) < 0;
         T q = term;
-        
+
         k++;
-        
+
         while (k < 1000 && !(epsp && epsq && k > nu/static_cast<T> (2))) {
             term *= -(mu - (2*k - 1)*(2*k - 1))/(k*eightx);
             epsp = abs(term) < numeric_limits<T>::epsilon()*abs(p);
             p += term;
 
             k++;
-            
+
             term *= (mu - (2*k - 1)*(2*k - 1))/(k*eightx);
             epsq = abs(term) < numeric_limits<T>::epsilon()*abs(q);
             q += term;
-            
+
             k++;
         }
 
@@ -1756,7 +1756,7 @@ namespace special {
         const T x_min{2};
 
         const size_t nl = x < x_min ? static_cast<size_t> (nu + static_cast<T> (0.5))
-                                    : max<size_t> (0, nu - x + static_cast<T> (1.5));
+                                    : max<int64_t> (0, nu - x + static_cast<T> (1.5));
 
         const T mu = nu - nl;
         const T mu2 = mu*mu;
