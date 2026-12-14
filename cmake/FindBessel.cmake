@@ -9,8 +9,9 @@ include (CheckCXXSourceCompiles)
 check_cxx_source_compiles ("
 #include <cmath>
 
-void foo() {
+int main(int argc, const char * argv[]) {
     std::cyl_bessel_j(0.0,0.0);
+    return 0;
 }
 " HAS_BESSEL)
 

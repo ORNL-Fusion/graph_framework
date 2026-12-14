@@ -160,7 +160,7 @@ void test_device_cyl_bessel_j(const T tolerance) {
             nu_buffer[i*nargs + j] = order_buffer[i];
             x_buffer[i*nargs + j] = args_buffer[j];
 #ifdef __cpp_multidimensional_subscript
-            r_buffer[i*nargs + j] = result_buffer[i, j]
+            r_buffer[i*nargs + j] = result_buffer[i, j];
 #else
             r_buffer[i*nargs + j] = result_buffer[i*nargs + j];
 #endif
