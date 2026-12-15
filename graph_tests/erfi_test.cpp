@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 ///  @file erfi_test.cpp
-///  @brief Tests for the buffer backend.
+///  @brief Tests for the erfi.
 //------------------------------------------------------------------------------
 
 //  Turn on asserts even in release builds.

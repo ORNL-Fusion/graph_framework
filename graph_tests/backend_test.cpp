@@ -726,6 +726,23 @@ template<jit::float_scalar T> void test_backend() {
         assert((modvec.at(1) == static_cast<T> (std::fmod(static_cast<T> (-2.0),
                                                           static_cast<T> (0.3)))) &&
                "Expected a value of -2 % 0.3.");
+
+        avec.set(std::vector<T> ({
+            static_cast<T> (25.0),
+            static_cast<T> (15.0)
+        }));
+        bvec.set(std::vector<T> ({
+            static_cast<T> (2.5),
+            static_cast<T> (500.0)
+        }));
+        const backend::buffer<T> cyl_bessel_j_vec = backend::cyl_bessel_j(avec,
+                                                                          bvec);
+        assert((cyl_bessel_j_vec.at(0) == static_cast<T> (CYL_BESSEL_J(static_cast<T> (25.0),
+                                                                       static_cast<T> (2.5)))) &&
+               "Expected a value of cyl_bessel_j(25, 2.5).");
+        assert((cyl_bessel_j_vec.at(1) == static_cast<T> (CYL_BESSEL_J(static_cast<T> (15.0),
+                                                                       static_cast<T> (500.0)))) &&
+               "Expected a value of cyl_bessel_j(15, 500.0).");
     }
 }
 

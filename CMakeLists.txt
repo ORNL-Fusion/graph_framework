@@ -266,6 +266,13 @@ add_dependencies (mlgo_model_gen_regalloc_regalloc_Model1 pull_llvm)
 add_dependencies (mlgo_model_gen_regalloc_regalloc_Model1 pull_llvm)
 add_dependencies (mlgo_models_gen_inliner pull_llvm)
 add_dependencies (MLIRTableGen pull_llvm)
+add_dependencies (LLVMTableGenBasic.headers pull_llvm)
+add_dependencies (clangSupport.headers pull_llvm)
+add_dependencies (MLIRIR.headers pull_llvm)
+add_dependencies (clangDirectoryWatcher.headers pull_llvm)
+add_dependencies (MLIRSupport.headers pull_llvm)
+add_dependencies (MLIRPresburger.headers pull_llvm)
+add_dependencies (MLIRLspServerSupportLib.headers pull_llvm)
 
 add_library (llvm_dep INTERFACE)
 target_include_directories (llvm_dep

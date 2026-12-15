@@ -71,6 +71,20 @@ void compile(graph::input_nodes<T> inputs,
 }
 
 //------------------------------------------------------------------------------
+///  @brief Bessel function tolarance.
+///
+///  @returns Tolarance used for bessel function test.
+//------------------------------------------------------------------------------
+template<std::floating_point T>
+constexpr T bessel_tol() {
+    if constexpr (jit::use_metal<T> ()) {
+        return 1.8E-7;
+    } else {
+        return 0;
+    }
+}
+
+//------------------------------------------------------------------------------
 ///  @brief Run tests to test simple math operations are the same.
 ///
 ///  @tparam T Base type of the calculation.
@@ -385,6 +399,13 @@ template<jit::float_scalar T> void run_math_tests() {
             graph::variable_cast(v1),
             graph::variable_cast(v2)
         }, {min_node}, {}, min_node->evaluate().at(0), 0.0);
+
+        auto cyl_bessel_j_node = graph::cyl_bessel_j(v1, v2);
+        compile<T> ({
+            graph::variable_cast(v1),
+            graph::variable_cast(v2)
+        }, {cyl_bessel_j_node}, {}, cyl_bessel_j_node->evaluate().at(0),
+        bessel_tol<T> ());
     }
 }
 

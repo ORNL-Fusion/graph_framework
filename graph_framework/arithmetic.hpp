@@ -5239,7 +5239,12 @@ namespace graph {
                            << registers[m.get()] << " + "
                            << registers[r.get()];
                 } else {
-                    stream << "fma("
+                    stream << "fma";
+                    if constexpr (jit::use_cuda() &&
+                                  std::is_same<T, float>::value){
+                        stream << "f";
+                    }
+                    stream << "("
                            << registers[l.get()] << ", "
                            << registers[m.get()] << ", "
                            << registers[r.get()] << ")";
@@ -5373,7 +5378,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build divide node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.
@@ -5394,7 +5399,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build divide node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.
@@ -5415,7 +5420,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build multiply node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.
@@ -5436,7 +5441,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build divide node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.
@@ -5459,7 +5464,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build divide node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.
@@ -5482,7 +5487,7 @@ namespace graph {
     }
 
 //------------------------------------------------------------------------------
-///  @brief Build multiply node from two leaves.
+///  @brief Build fma node from three leaves.
 ///
 ///  Note use templates here to defer this so it can be used in the above
 ///  classes.

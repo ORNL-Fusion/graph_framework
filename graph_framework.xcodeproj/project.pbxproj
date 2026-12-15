@@ -45,6 +45,7 @@
 		C74F2AEB2F6DE8EC00B48216 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C71342682947F36100672AD4 /* Metal.framework */; };
 		C76263472FE0887300F283DF /* logical_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C762633B2FE0754F00F283DF /* logical_test.cpp */; };
 		C76263482FE0891300F283DF /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7DC9EEF2E397BE600524F6F /* Cocoa.framework */; };
+		C78A9C7030CA098A002DED37 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C71342682947F36100672AD4 /* Metal.framework */; };
 		C78F3D972DC41AF2002E3D94 /* random_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C78F3D8A2DC122C7002E3D94 /* random_test.cpp */; };
 		C78F3D982DC41B05002E3D94 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C71342682947F36100672AD4 /* Metal.framework */; };
 		C78F3DA72DC41BB8002E3D94 /* xkorc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C78F3D882DC122B1002E3D94 /* xkorc.cpp */; };
@@ -66,6 +67,7 @@
 		C7E5648128A2A2EE000F31A2 /* node_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C7931E6F28073BCA0033B488 /* node_test.cpp */; };
 		C7E5648D28A2A333000F31A2 /* vector_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C7E7D02F283565A200E09896 /* vector_test.cpp */; };
 		C7E5649928A2A360000F31A2 /* physics_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C725CD792840088000D0EDE2 /* physics_test.cpp */; };
+		C7EC284B30C0C6C8006013C5 /* cyl_bessel_j_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C7EC283F30C0B5C3006013C5 /* cyl_bessel_j_test.cpp */; };
 		C7FA0E0A29590F9100A31E4D /* jit_test.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C7FA0DFD29590B7400A31E4D /* jit_test.cpp */; };
 		C7FA0E0B29590F9F00A31E4D /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C71342682947F36100672AD4 /* Metal.framework */; };
 /* End PBXBuildFile section */
@@ -177,6 +179,13 @@
 			remoteInfo = graph_c;
 		};
 		C7DF2CCB305C63B100E8491C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C791419E22DA9BF200E0BA0D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C79141A522DA9BF200E0BA0D;
+			remoteInfo = graph_framework;
+		};
+		C7EC284C30C0C6E3006013C5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C791419E22DA9BF200E0BA0D /* Project object */;
 			proxyType = 1;
@@ -384,6 +393,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
+		C7EC284230C0C69A006013C5 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
 		C7FA0E0129590EF300A31E4D /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -500,6 +518,9 @@
 		C7E5649228A2A34A000F31A2 /* physics_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = physics_test; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7E7D02F283565A200E09896 /* vector_test.cpp */ = {isa = PBXFileReference; explicitFileType = sourcecode.cpp.objcpp; path = vector_test.cpp; sourceTree = "<group>"; };
 		C7EBEA5A2FE0648C005C0463 /* logical.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = logical.hpp; sourceTree = "<group>"; };
+		C7EC283E30C0A463006013C5 /* FindBessel.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = FindBessel.cmake; sourceTree = "<group>"; };
+		C7EC283F30C0B5C3006013C5 /* cyl_bessel_j_test.cpp */ = {isa = PBXFileReference; explicitFileType = sourcecode.cpp.objcpp; path = cyl_bessel_j_test.cpp; sourceTree = "<group>"; };
+		C7EC284430C0C69A006013C5 /* cyl_bessel_j_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = cyl_bessel_j_test; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7FA0DFD29590B7400A31E4D /* jit_test.cpp */ = {isa = PBXFileReference; explicitFileType = sourcecode.cpp.objcpp; fileEncoding = 4; path = jit_test.cpp; sourceTree = "<group>"; };
 		C7FA0E0329590EF300A31E4D /* jit_test */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = jit_test; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -688,6 +709,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7EC284130C0C69A006013C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C78A9C7030CA098A002DED37 /* Metal.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C7FA0E0029590EF300A31E4D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -722,6 +751,7 @@
 			isa = PBXGroup;
 			children = (
 				C717CB8D2A02E361008FBDD8 /* FindNetCDF.cmake */,
+				C7EC283E30C0A463006013C5 /* FindBessel.cmake */,
 			);
 			path = cmake;
 			sourceTree = "<group>";
@@ -828,6 +858,7 @@
 				C715C7942FD09E29003EEFF4 /* pic_test */,
 				C76263402FE0882200F283DF /* logical_test */,
 				C7DF2CC0305C632700E8491C /* c_binding_test */,
+				C7EC284430C0C69A006013C5 /* cyl_bessel_j_test */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -900,6 +931,7 @@
 				C7C16FD02FCF488F008D4ABB /* pic_test.cpp */,
 				C77CA28F2FDB7CBA00D71BF6 /* no_derivative_test.cpp */,
 				C762633B2FE0754F00F283DF /* logical_test.cpp */,
+				C7EC283F30C0B5C3006013C5 /* cyl_bessel_j_test.cpp */,
 			);
 			path = graph_tests;
 			sourceTree = "<group>";
@@ -1405,6 +1437,26 @@
 			productReference = C7E5649228A2A34A000F31A2 /* physics_test */;
 			productType = "com.apple.product-type.tool";
 		};
+		C7EC284330C0C69A006013C5 /* cyl_bessel_j_test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C7EC284830C0C69A006013C5 /* Build configuration list for PBXNativeTarget "cyl_bessel_j_test" */;
+			buildPhases = (
+				C7EC284030C0C69A006013C5 /* Sources */,
+				C7EC284130C0C69A006013C5 /* Frameworks */,
+				C7EC284230C0C69A006013C5 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C7EC284D30C0C6E3006013C5 /* PBXTargetDependency */,
+			);
+			name = cyl_bessel_j_test;
+			packageProductDependencies = (
+			);
+			productName = cyl_bessel_j_test;
+			productReference = C7EC284430C0C69A006013C5 /* cyl_bessel_j_test */;
+			productType = "com.apple.product-type.tool";
+		};
 		C7FA0E0229590EF300A31E4D /* jit_test */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C7FA0E0729590EF300A31E4D /* Build configuration list for PBXNativeTarget "jit_test" */;
@@ -1505,6 +1557,9 @@
 					C7E5649128A2A34A000F31A2 = {
 						CreatedOnToolsVersion = 13.4;
 					};
+					C7EC284330C0C69A006013C5 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					C7FA0E0229590EF300A31E4D = {
 						CreatedOnToolsVersion = 14.1;
 					};
@@ -1548,6 +1603,7 @@
 				C715C7932FD09E29003EEFF4 /* pic_test */,
 				C762633F2FE0882200F283DF /* logical_test */,
 				C7DF2CBF305C632700E8491C /* c_binding_test */,
+				C7EC284330C0C69A006013C5 /* cyl_bessel_j_test */,
 			);
 		};
 /* End PBXProject section */
@@ -1744,6 +1800,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C7EC284030C0C69A006013C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7EC284B30C0C6C8006013C5 /* cyl_bessel_j_test.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C7FA0DFF29590EF300A31E4D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1834,6 +1898,11 @@
 			isa = PBXTargetDependency;
 			target = C79141A522DA9BF200E0BA0D /* graph_framework */;
 			targetProxy = C7DF2CCB305C63B100E8491C /* PBXContainerItemProxy */;
+		};
+		C7EC284D30C0C6E3006013C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C79141A522DA9BF200E0BA0D /* graph_framework */;
+			targetProxy = C7EC284C30C0C6E3006013C5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2293,6 +2362,7 @@
 					"MACOS_LIB_RT=\\\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21.0.0/lib/darwin/libclang_rt.osx.a\\\"",
 					USE_INPUT_CACHE,
 					USE_INDEX_CACHE,
+					"CYL_BESSEL_J=special::cyl_bessel_j",
 					"USE_VERBOSE=false",
 					"$(inherited)",
 				);
@@ -2471,6 +2541,7 @@
 					"USE_VERBOSE=false",
 					USE_INPUT_CACHE,
 					USE_INDEX_CACHE,
+					"CYL_BESSEL_J=special::cyl_bessel_j",
 					"\"CXX_ARGS=\\\"-I/Users/m4c/Projects/graph_framework/graph_framework -I/usr/local/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks -fgnuc-version=4.2.1 -std=gnu++2a\\\"\"",
 					"$(inherited)",
 				);
@@ -3157,6 +3228,51 @@
 			};
 			name = Release;
 		};
+		C7EC284930C0C69A006013C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+					"CYL_BESSEL_J_FILE=\\\"/Users/m4c/Projects/graph_framework/graph_tests/test_cyl_bessel_j.nc\\\"",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		C7EC284A30C0C69A006013C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"EFIT_FILE=\\\"/Users/m4c/Projects/graph_framework/graph_tests/efit.nc\\\"",
+					"VMEC_FILE=\\\"/Users/m4c/Projects/graph_framework/graph_tests/vmec.nc\\\"",
+					USE_METAL,
+					"MACOS_LIB_RT=\\\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21.0.0/lib/darwin/libclang_rt.osx.a\\\"",
+					"USE_VERBOSE=false",
+					USE_INPUT_CACHE,
+					USE_INDEX_CACHE,
+					"\"CXX_ARGS=\\\"-I/Users/m4c/Projects/graph_framework/graph_framework -I/usr/local/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks -fgnuc-version=4.2.1 -std=gnu++2a\\\"\"",
+					"$(inherited)",
+					"CYL_BESSEL_J_FILE=\\\"/Users/m4c/Projects/graph_framework/graph_tests/test_cyl_bessel_j.nc\\\"",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
 		C7FA0E0829590EF300A31E4D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3409,6 +3525,15 @@
 			buildConfigurations = (
 				C7E5649728A2A34A000F31A2 /* Debug */,
 				C7E5649828A2A34A000F31A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7EC284830C0C69A006013C5 /* Build configuration list for PBXNativeTarget "cyl_bessel_j_test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7EC284930C0C69A006013C5 /* Debug */,
+				C7EC284A30C0C69A006013C5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

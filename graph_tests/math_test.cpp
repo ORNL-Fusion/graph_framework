@@ -687,6 +687,28 @@ void test_copysign() {
 }
 
 //------------------------------------------------------------------------------
+///  @brief Tests for cyl_bessel_j nodes.
+///
+///  @tparam T Base type of the calculation.
+//------------------------------------------------------------------------------
+template<std::floating_point T>
+void test_cyl_bessel_j() {
+    auto x = graph::zero<T> ();
+
+    auto result = graph::cyl_bessel_j(0, x);
+    auto result_cast = graph::constant_cast(result);
+    assert(result_cast.get() && "Expected a constant.");
+    assert(result_cast->is(1.0) && "Expected -0.5");
+
+    auto v1 = graph::variable<T> (1, "");
+    auto v2 = graph::variable<T> (1, "");
+
+    auto result2 = graph::cyl_bessel_j(v1, v2);
+    auto result2_cast = graph::cyl_bessel_j_cast(result2);
+    assert(result2_cast.get() && "Expected a cyl_bessel_j node.");
+}
+
+//------------------------------------------------------------------------------
 ///  @brief Tests function for variable like expressions.
 ///
 ///  @tparam T Base type of the calculation.
